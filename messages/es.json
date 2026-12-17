@@ -30,7 +30,8 @@
     "privacy": "Privacidad",
     "terms": "Términos",
     "description": "HeartRateTap estima los LPM a partir del ritmo de los toques que haces mientras sientes el pulso. No detecta tus latidos y no es un dispositivo médico. Las mediciones recientes permanecen en este navegador de forma predeterminada.",
-    "emergency": "Si tienes dolor en el pecho, dificultad para respirar, desmayos u otro síntoma urgente, contacta con los servicios de emergencia de tu zona; no esperes ni dependas de este sitio web."
+    "emergency": "Si tienes dolor en el pecho, dificultad para respirar, desmayos u otro síntoma urgente, contacta con los servicios de emergencia de tu zona; no esperes ni dependas de este sitio web.",
+    "lastUpdated": "Última actualización: 17 de diciembre de 2026"
   },
   "Common": {
     "loadingFeedback": "Cargando comentarios…"

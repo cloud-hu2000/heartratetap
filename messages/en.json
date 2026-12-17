@@ -32,7 +32,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "description": "HeartRateTap estimates BPM from the timing of taps you make while feeling your pulse. It does not sense your heartbeat and is not a medical device. Recent measurements stay in this browser by default.",
-    "emergency": "If you have chest pain, shortness of breath, fainting or another urgent symptom, contact local emergency services; do not wait for or rely on this website."
+    "emergency": "If you have chest pain, shortness of breath, fainting or another urgent symptom, contact local emergency services; do not wait for or rely on this website.",
+    "lastUpdated": "Last updated: December 17, 2026"
   },
   "Common": {
     "loadingFeedback": "Loading feedback…"

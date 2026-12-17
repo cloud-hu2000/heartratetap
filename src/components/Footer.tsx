@@ -18,6 +18,10 @@ export default function Footer() {
           <span className="footer-name">HeartRateTap</span>
           <span className="footer-dot">•</span>
           <span>© {new Date().getFullYear()} Heart Rhythm Studio</span>
+          <span className="footer-dot">•</span>
+          <time dateTime="2026-12-17" className="footer-updated">
+            {t("lastUpdated")}
+          </time>
         </div>
         <div className="footer-links">
           <Link href={localizePath("/target-heart-rate-calculator", locale)} className="blog-inline-cta">
@@ -109,6 +113,11 @@ export default function Footer() {
         }
         .footer-dot {
           opacity: 0.6;
+        }
+        .footer-updated {
+          color: var(--muted);
+          font-weight: 500;
+          font-size: 0.85rem;
         }
         .footer-links {
           display: flex;
