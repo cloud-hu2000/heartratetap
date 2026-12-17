@@ -148,11 +148,11 @@ const CookieConsent = () => {
         }
         .cookie-consent__card {
           width: min(960px, 92vw);
-          background: #111;
-          color: #fff;
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 14px;
-          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+          background: var(--surface);
+          color: var(--ink);
+          border: 1px solid var(--line-strong);
+          border-radius: 20px;
+          box-shadow: var(--shadow-pop);
           padding: 1rem 1.25rem;
           display: flex;
           flex-direction: column;
@@ -168,16 +168,17 @@ const CookieConsent = () => {
         .cookie-consent__header h3 {
           margin: 0;
           font-size: 1.05rem;
+          color: var(--ink);
         }
         .cookie-consent__close {
           background: none;
           border: none;
-          color: #d8d8d8;
+          color: var(--muted);
           font-size: 1.5rem;
           line-height: 1;
           cursor: pointer;
           padding: 0.25rem;
-          border-radius: 4px;
+          border-radius: 8px;
           transition: color 0.2s ease, background-color 0.2s ease;
           width: 2rem;
           height: 2rem;
@@ -187,9 +188,9 @@ const CookieConsent = () => {
         }
         .cookie-consent__close:hover,
         .cookie-consent__close:focus {
-          color: #fff;
-          background-color: rgba(255, 255, 255, 0.1);
-          outline: 2px solid #fff;
+          color: var(--ink);
+          background-color: var(--surface-subtle);
+          outline: 2px solid var(--accent);
           outline-offset: 2px;
         }
         .cookie-consent__text h3 {
@@ -198,7 +199,7 @@ const CookieConsent = () => {
         }
         .cookie-consent__text p {
           margin: 0;
-          color: #d8d8d8;
+          color: var(--muted);
           line-height: 1.5;
         }
         .cookie-consent__actions {

@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import Image from "next/image";
 import { COPY } from "@/lib/constants";
 
@@ -14,6 +14,7 @@ import { useUIState } from "@/hooks/useUIState";
 import HeroSection from "@/components/HeroSection";
 import PulseZone from "@/components/PulseZone";
 import HistoryPanel from "@/components/HistoryPanel";
+import AgeTargetZoneScrubber from "@/components/AgeTargetZoneScrubber";
 import Footer from "@/components/Footer";
 import PublisherContentAdditions from "@/components/PublisherContentAdditions";
 import FAQStructuredData from "@/components/FAQStructuredData";
@@ -74,11 +75,14 @@ const HeartRatePage = () => {
     actions: historyActions
   } = useHistory({ lang });
 
+  const [selectedAge, setSelectedAge] = useState(35);
+
   // 冻结心率并添加到历史记录
   const handleFreeze = () => {
+    const bpmToSave = computed.currentBpm ?? heartRateState.displayBpm;
     heartRateActions.freeze();
-    if (heartRateState.displayBpm) {
-      historyActions.appendHistory(heartRateState.displayBpm, heartRateState.viewMode);
+    if (bpmToSave) {
+      historyActions.appendHistory(bpmToSave, heartRateState.viewMode);
     }
   };
 
@@ -86,7 +90,7 @@ const HeartRatePage = () => {
     <div className="frame">
       <HeroSection lang={lang} onLanguageChange={changeLanguage} />
 
-      <main className="canvas">
+      <main className="stage-grid">
         <PulseZone
           lang={lang}
           beats={heartRateState.beats}
@@ -102,29 +106,9 @@ const HeartRatePage = () => {
           bpm10s={computed.bpm10s}
           onBeat={heartRateActions.handleBeat}
           onFreeze={handleFreeze}
+          onReset={heartRateActions.resetMeasurement}
           onSetViewMode={heartRateActions.setViewMode}
         />
-
-        <section className="panel">
-          <p className="hero-sub hero-sub-margin">
-            {COPY[lang].diagramTitle}
-          </p>
-          <div className="diagram">
-            <picture>
-              <source srcSet="/pause.avif" type="image/avif" />
-              <source srcSet="/pause.webp" type="image/webp" />
-              <Image
-                src="/pause-optimized.png"
-                alt={COPY[lang].diagramTitle}
-                width={400}
-                height={300}
-                className="pause-image"
-                priority={false}
-                unoptimized
-              />
-            </picture>
-          </div>
-        </section>
 
         <HistoryPanel
           lang={lang}
@@ -141,9 +125,40 @@ const HeartRatePage = () => {
         />
       </main>
 
+      <AgeTargetZoneScrubber
+        lang={lang}
+        age={selectedAge}
+        onAgeChange={setSelectedAge}
+      />
+
+      <section className="panel diagram-panel">
+        <div className="diagram-frame">
+          <p className="card-title">{COPY[lang].diagramTitle}</p>
+          <div className="diagram">
+            <picture>
+              <source srcSet="/pause.avif" type="image/avif" />
+              <source srcSet="/pause.webp" type="image/webp" />
+              <Image
+                src="/pause-optimized.png"
+                alt={COPY[lang].diagramTitle}
+                width={400}
+                height={300}
+                className="pause-image"
+                priority={false}
+                unoptimized
+              />
+            </picture>
+          </div>
+          <div className="diagram-caption">
+            <span>{COPY[lang].diagramWrist}</span>
+            <span>{COPY[lang].diagramNeck}</span>
+          </div>
+        </div>
+      </section>
+
       {/* Keep the primary explanatory content in the initial document. It must not
           depend on a client-side lazy import for readers or crawlers to reach it. */}
-      <SEOContent lang={lang} />
+      <SEOContent lang={lang} selectedAge={selectedAge} />
 
       <PublisherContentAdditions lang={lang} />
       <FAQStructuredData

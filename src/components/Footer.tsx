@@ -85,7 +85,7 @@ export default function Footer() {
       <style jsx>{`
         .footer-block {
           padding-top: 1.5rem;
-          border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08));
+          border-top: 1px solid var(--line);
           display: flex;
           flex-direction: column;
           gap: 0.75rem;
@@ -102,6 +102,7 @@ export default function Footer() {
           align-items: center;
           gap: 0.4rem;
           font-weight: 600;
+          color: var(--ink);
         }
         .footer-name {
           font-size: 1rem;

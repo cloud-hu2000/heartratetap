@@ -77,8 +77,8 @@ export default function TapIntervalExplorer() {
           margin-top: 1.25rem;
           padding: clamp(1rem, 3vw, 1.5rem);
           border: 1px solid var(--line);
-          border-radius: 18px;
-          background: linear-gradient(145deg, rgba(15, 140, 140, 0.08), rgba(255, 255, 255, 0.92));
+          border-radius: 20px;
+          background: var(--surface-subtle);
         }
         .tap-explorer-heading {
           display: flex;

@@ -121,8 +121,8 @@ export default function HeartRateVsHrvExplorer() {
           margin-top: 1.25rem;
           padding: clamp(1rem, 3vw, 1.5rem);
           border: 1px solid var(--line);
-          border-radius: 18px;
-          background: linear-gradient(145deg, rgba(15, 140, 140, 0.08), rgba(255, 255, 255, 0.94));
+          border-radius: 20px;
+          background: var(--surface-subtle);
         }
         .hr-hrv-explorer__heading {
           display: flex;

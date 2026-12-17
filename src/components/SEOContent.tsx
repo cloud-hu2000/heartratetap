@@ -11,7 +11,18 @@ const EXERCISE_ROWS = [
   { age: "70", zone: "75–128", maximum: "150" }
 ];
 
-export function SEOContent({ lang }: { lang: "en" | "es" }) {
+export function SEOContent({ lang, selectedAge }: { lang: "en" | "es"; selectedAge?: number }) {
+  let closestRowAge: string | null = null;
+  if (typeof selectedAge === "number") {
+    let bestDiff = Infinity;
+    for (const row of EXERCISE_ROWS) {
+      const diff = Math.abs(Number(row.age) - selectedAge);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        closestRowAge = row.age;
+      }
+    }
+  }
   const COPY = {
     en: {
       seoIntro:
@@ -209,7 +220,10 @@ export function SEOContent({ lang }: { lang: "en" | "es" }) {
             </thead>
             <tbody>
               {EXERCISE_ROWS.map((row) => (
-                <tr key={row.age} className="seo-table-row">
+                <tr
+                  key={row.age}
+                  className={`seo-table-row${closestRowAge === row.age ? " active-age-row" : ""}`}
+                >
                   <td className="seo-table-cell">{row.age}</td>
                   <td className="seo-table-cell seo-table-center">{row.zone}</td>
                   <td className="seo-table-cell seo-table-center">{row.maximum}</td>
