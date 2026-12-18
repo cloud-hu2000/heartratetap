@@ -71,6 +71,11 @@ export default function RootLayout({
         />
         <meta name="yandex-verification" content="a65c35f1e7bbadb7" />
         <meta name="google-adsense-account" content="ca-pub-4356459181693102" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4356459181693102"
+          crossOrigin="anonymous"
+        ></script>
         <StructuredData />
         <script
           dangerouslySetInnerHTML={{
