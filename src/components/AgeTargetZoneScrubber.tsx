@@ -216,7 +216,7 @@ export default function AgeTargetZoneScrubber({
     <section className="panel vernier-card" id="target-zones" aria-label={t.title}>
       <div className="vernier-head">
         <div className="vernier-title-group">
-          <h2 className="card-title" style={{ fontSize: "1.08rem" }}>{t.title}</h2>
+          <p className="card-title" style={{ fontSize: "1.08rem" }}>{t.title}</p>
           <p className="vernier-subtitle">{t.subtitle}</p>
         </div>
 

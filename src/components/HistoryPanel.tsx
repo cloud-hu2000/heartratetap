@@ -53,7 +53,7 @@ export default function HistoryPanel({
   return (
     <section className="panel history-panel history-card" aria-label={t.historyTitle}>
       <div className="history-header">
-        <h2 className="card-title">{t.historyTitle}</h2>
+        <p className="card-title">{t.historyTitle}</p>
         {history.length > 0 && (
           <div className="history-controls">
             <button
